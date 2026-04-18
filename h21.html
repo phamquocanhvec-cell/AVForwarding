@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thủ Tục H21: Nhập Gia Công – Hồ Sơ, Quy Trình | AV Logistics</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1e3a5f;
+    --primary-dark: #0f2744;
+    --accent: #e63946;
+    --accent-hover: #c92a37;
+    --gray: #6b7280;
+    --light: #f9fafb;
+    --white: #ffffff;
+    --border: #e5e7eb;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Open Sans', sans-serif; background: var(--white); color: #1f2937; line-height: 1.7; overflow-x: hidden; }
+
+  /* TOP BAR */
+  .top-bar { background: var(--primary-dark); color: var(--white); padding: 0.5rem 2rem; font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center; }
+  .top-bar-info { display: flex; gap: 2rem; align-items: center; }
+  .top-bar-info a { color: var(--white); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+  .top-bar-info a:hover { color: var(--accent); }
+  .top-bar-social { display: flex; gap: 1rem; }
+  .top-bar-social a { color: var(--white); text-decoration: none; transition: color 0.2s; }
+  .top-bar-social a:hover { color: var(--accent); }
+
+  /* NAV */
+  nav { background: var(--white); box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+  .nav-inner { max-width: 1200px; margin: 0 auto; padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+  .nav-logo { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; }
+  .nav-logo-icon { width: 45px; height: 45px; background: var(--primary); border-radius: 4px; display: flex; align-items: center; justify-content: center; }
+  .nav-logo-icon svg { width: 28px; height: 28px; fill: var(--white); }
+  .nav-logo-text { font-family: 'Roboto', sans-serif; font-weight: 700; font-size: 1.3rem; color: var(--primary); }
+  .nav-logo-text span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-item { position: relative; }
+  .nav-links > .nav-item > a { text-decoration: none; color: var(--primary); font-weight: 500; font-size: 0.95rem; transition: color 0.2s; display: flex; align-items: center; gap: 0.3rem; }
+  .nav-links > .nav-item > a:hover { color: var(--accent); }
+  .nav-arrow { font-size: 0.7rem; transition: transform 0.2s; }
+  .nav-item:hover .nav-arrow { transform: rotate(180deg); }
+  .dropdown { position: absolute; top: 100%; left: 0; background: var(--white); min-width: 220px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); border-radius: 4px; padding: 0.5rem 0; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.2s; z-index: 1000; }
+  .nav-item:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+  .dropdown a { display: block; padding: 0.6rem 1.2rem; text-decoration: none; color: var(--primary); font-size: 0.9rem; transition: all 0.2s; border-left: 3px solid transparent; }
+  .dropdown a:hover { background: var(--light); color: var(--accent); border-left-color: var(--accent); }
+  .nav-cta { background: var(--accent); color: var(--white) !important; padding: 0.5rem 1.2rem; border-radius: 4px; transition: background 0.2s !important; }
+  .nav-cta:hover { background: var(--accent-hover) !important; }
+  .mobile-menu-btn { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 0.5rem; }
+  .mobile-menu-btn span { display: block; width: 25px; height: 2px; background: var(--primary); border-radius: 2px; }
+  .mobile-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 98; }
+  .mobile-overlay.active { display: block; }
+  @media (max-width: 768px) {
+    .top-bar { padding: 0.5rem 1rem; font-size: 0.75rem; }
+    .top-bar-info { gap: 0.8rem; }
+    .mobile-menu-btn { display: flex; }
+    .nav-links { display: none; flex-direction: column; position: fixed; top: 0; right: -300px; width: 280px; height: 100vh; background: var(--white); z-index: 99; padding: 2rem 1.5rem; gap: 0; transition: right 0.3s; overflow-y: auto; box-shadow: -4px 0 12px rgba(0,0,0,0.1); }
+    .nav-links.mobile-active { right: 0; display: flex; }
+    .nav-links > .nav-item > a { padding: 0.8rem 0; border-bottom: 1px solid var(--border); }
+    .dropdown { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; background: var(--light); display: none; padding: 0; }
+    .dropdown-active .dropdown { display: block; }
+  }
+
+  /* BREADCRUMB */
+  .breadcrumb { background: var(--light); padding: 0.8rem 2rem; font-size: 0.85rem; border-bottom: 1px solid var(--border); }
+  .breadcrumb-inner { max-width: 1200px; margin: 0 auto; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  .breadcrumb a { color: var(--primary); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--accent); }
+  .breadcrumb span { color: var(--gray); }
+
+  /* LAYOUT */
+  .content-wrap { max-width: 1200px; margin: 0 auto; padding: 2.5rem 2rem 4rem; display: grid; grid-template-columns: 1fr 300px; gap: 3rem; }
+  @media (max-width: 900px) { .content-wrap { grid-template-columns: 1fr; } .sidebar { order: -1; } }
+  @media (max-width: 600px) { .content-wrap { padding: 1.5rem 1rem 3rem; } }
+
+  /* ARTICLE */
+  .article-hero {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, #2a5298 100%);
+    border-radius: 12px;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .article-hero::before {
+    content: 'H21';
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 8rem;
+    font-weight: 900;
+    opacity: 0.08;
+    font-family: 'Roboto', sans-serif;
+  }
+  .article-category { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--accent); display: inline-block; padding: 0.25rem 0.8rem; border-radius: 4px; margin-bottom: 1rem; }
+  .article-hero h1 { font-family: 'Roboto', sans-serif; font-size: 1.8rem; font-weight: 700; line-height: 1.3; margin-bottom: 1rem; }
+  @media (max-width: 600px) { .article-hero h1 { font-size: 1.4rem; } }
+  .article-meta-bar { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.85rem; opacity: 0.85; }
+  .article-meta-bar span { display: flex; align-items: center; gap: 0.3rem; }
+  .article-meta-bar svg { width: 14px; height: 14px; fill: currentColor; }
+
+  /* CONTENT */
+  .article-content { font-size: 0.97rem; color: #374151; }
+  .article-content h2 { font-family: 'Roboto', sans-serif; font-size: 1.35rem; font-weight: 700; color: var(--primary); margin: 2.2rem 0 0.9rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--accent); display: inline-block; }
+  .article-content h3 { font-family: 'Roboto', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--primary); margin: 1.5rem 0 0.5rem; }
+  .article-content p { margin-bottom: 0.9rem; }
+  .article-content ul, .article-content ol { margin: 0.5rem 0 1rem 1.5rem; }
+  .article-content li { margin-bottom: 0.4rem; }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.2rem;
+    margin: 1.2rem 0;
+    font-size: 0.92rem;
+  }
+  .highlight-box.warning { background: #fef3c7; border-left-color: #d97706; }
+  .highlight-box.success { background: #f0fdf4; border-left-color: #16a34a; }
+  .highlight-box strong { color: var(--primary-dark); }
+
+  /* STEPS */
+  .steps-list { list-style: none; margin: 0; padding: 0; }
+  .step-item {
+    display: flex;
+    gap: 1.2rem;
+    margin-bottom: 1.5rem;
+    align-items: flex-start;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    background: var(--primary);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    font-family: 'Roboto', sans-serif;
+  }
+  .step-content h4 { font-weight: 700; color: var(--primary); margin-bottom: 0.3rem; }
+  .step-content p { font-size: 0.9rem; color: #4b5563; margin: 0; }
+
+  /* FAQ */
+  .faq-item { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 0.8rem; overflow: hidden; }
+  .faq-q { padding: 1rem 1.2rem; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; background: var(--light); transition: background 0.2s; font-size: 0.93rem; }
+  .faq-q:hover { background: #e8eef6; }
+  .faq-arrow { font-size: 0.8rem; transition: transform 0.25s; color: var(--accent); font-weight: 700; }
+  .faq-a { padding: 0 1.2rem; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s; font-size: 0.9rem; color: #4b5563; }
+  .faq-item.open .faq-a { max-height: 200px; padding: 0.8rem 1.2rem; }
+  .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+  /* CTA BOX */
+  .cta-box {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: var(--white);
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    margin: 2.5rem 0;
+  }
+  .cta-box h3 { font-family: 'Roboto', sans-serif; font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .cta-box p { font-size: 0.9rem; opacity: 0.85; margin-bottom: 1.2rem; }
+  .cta-box a { display: inline-block; background: var(--accent); color: var(--white); text-decoration: none; padding: 0.7rem 1.8rem; border-radius: 6px; font-weight: 700; font-size: 0.92rem; transition: background 0.2s; }
+  .cta-box a:hover { background: var(--accent-hover); }
+
+  /* SIDEBAR */
+  .sidebar { position: sticky; top: 80px; align-self: start; }
+  .sidebar-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 1.5rem; }
+  .sidebar-card-head { background: var(--primary); color: var(--white); padding: 0.8rem 1.2rem; font-weight: 700; font-size: 0.9rem; }
+  .sidebar-card-body { padding: 1rem 1.2rem; }
+  .toc-list { list-style: none; padding: 0; }
+  .toc-list li a { display: block; padding: 0.45rem 0; color: var(--primary); text-decoration: none; font-size: 0.85rem; border-bottom: 1px solid var(--border); transition: color 0.2s; }
+  .toc-list li:last-child a { border-bottom: none; }
+  .toc-list li a:hover { color: var(--accent); }
+  .related-list { list-style: none; padding: 0; }
+  .related-list li a { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0; color: var(--primary); text-decoration: none; font-size: 0.85rem; border-bottom: 1px solid var(--border); transition: color 0.2s; }
+  .related-list li:last-child a { border-bottom: none; }
+  .related-list li a:hover { color: var(--accent); }
+  .related-badge { background: var(--accent); color: var(--white); font-size: 0.7rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 3px; flex-shrink: 0; }
+  .contact-info-block p { font-size: 0.87rem; color: #4b5563; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+  .contact-info-block svg { width: 15px; height: 15px; fill: var(--accent); flex-shrink: 0; }
+  .contact-info-block a { color: var(--primary); text-decoration: none; font-weight: 600; }
+  .contact-info-block a:hover { color: var(--accent); }
+  .btn-contact-full { display: block; text-align: center; background: var(--accent); color: var(--white); text-decoration: none; padding: 0.65rem; border-radius: 6px; font-weight: 700; font-size: 0.88rem; margin-top: 0.8rem; transition: background 0.2s; }
+  .btn-contact-full:hover { background: var(--accent-hover); }
+
+  /* FOOTER */
+  footer { background: var(--primary-dark); color: var(--white); padding: 3rem 2rem 1rem; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+  .footer-col h4 { font-size: 1rem; font-weight: 700; margin-bottom: 1rem; color: var(--white); }
+  .footer-col p { font-size: 0.875rem; color: rgba(255,255,255,0.7); margin-bottom: 0.4rem; }
+  .footer-col a { display: block; color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.875rem; margin-bottom: 0.4rem; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-size: 0.85rem; color: rgba(255,255,255,0.5); }
+  @media (max-width: 768px) { .footer-inner { grid-template-columns: 1fr 1fr; } }
+</style>
+<script>
+  function toggleMobileMenu() {
+    const navLinks = document.querySelector('.nav-links');
+    const overlay = document.querySelector('.mobile-overlay');
+    navLinks.classList.toggle('mobile-active');
+    overlay.classList.toggle('active');
+    document.body.style.overflow = navLinks.classList.contains('mobile-active') ? 'hidden' : '';
+  }
+  function toggleDropdown(element) {
+    if (window.innerWidth <= 768) element.classList.toggle('dropdown-active');
+  }
+  function toggleFaq(item) {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="top-bar-info">
+    <a href="tel:+84941555569">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      0941 555 569
+    </a>
+    <a href="mailto:anhvanav.acount@gmail.com">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      anhvanav.acount@gmail.com
+    </a>
+  </div>
+  <div class="top-bar-social">
+    <a href="#">Facebook</a>
+    <a href="#">LinkedIn</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="nav-logo-text">AV <span>Logistics</span></div>
+    </a>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li class="nav-item"><a href="index.html">Trang Chủ</a></li>
+      <li class="nav-item"><a href="about.html">Về Chúng Tôi</a></li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="gioithieu.html">Giới Thiệu <span class="nav-arrow">▼</span></a>
+        <div class="dropdown">
+          <a href="gioithieu.html#services">Dịch Vụ</a>
+          <a href="gioithieu.html#tuyendung">Tuyển Dụng</a>
+        </div>
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="thutuchiquan.html" style="color:var(--accent);">Thủ Tục Hải Quan <span class="nav-arrow">▼</span></a>
+        <div class="dropdown">
+          <a href="h21.html" style="color:var(--accent);font-weight:700;">H21 – Nhập Gia Công ✓</a>
+          <a href="#">H11 – Nhập Kinh Doanh</a>
+          <a href="#">E52 – Xuất Gia Công</a>
+          <a href="#">A11 – Nhập Tiêu Dùng</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="tintuc.html">Tin Tức</a></li>
+      <li class="nav-item"><a href="lienhebaogia.html" class="nav-cta">Liên Hệ Báo Giá</a></li>
+    </ul>
+  </div>
+  <div class="mobile-overlay" onclick="toggleMobileMenu()"></div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="index.html">Trang Chủ</a>
+    <span>›</span>
+    <a href="thutuchiquan.html">Thủ Tục Hải Quan</a>
+    <span>›</span>
+    <span>H21 – Nhập Gia Công</span>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content-wrap">
+
+  <!-- ARTICLE -->
+  <main>
+    <div class="article-hero">
+      <span class="article-category">Nhập Khẩu · Gia Công</span>
+      <h1>Thủ Tục H21: Nhập Gia Công (gia công cho thương nhân nước ngoài) – Hồ Sơ, Quy Trình và Lưu Ý Quan Trọng</h1>
+      <div class="article-meta-bar">
+        <span><svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg> 26/08/2025</span>
+        <span><svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg> 893 lượt xem</span>
+        <span>⏱ 5 phút đọc</span>
+      </div>
+    </div>
+
+    <div class="article-content" id="article-body">
+
+      <h2 id="dinh-nghia">Thủ Tục H21 Là Gì?</h2>
+      <p>Thủ tục H21 – Nhập gia công là loại hình nhập khẩu áp dụng khi doanh nghiệp tại Việt Nam ký hợp đồng gia công với thương nhân nước ngoài. Theo đó, thương nhân nước ngoài sẽ cung cấp nguyên liệu, vật tư, bán thành phẩm, linh kiện… để doanh nghiệp Việt Nam thực hiện quá trình sản xuất, gia công và sau đó <strong>xuất khẩu lại sản phẩm</strong> theo hợp đồng đã ký.</p>
+      <p>Loại hình H21 được quản lý chặt chẽ bởi cơ quan hải quan nhằm đảm bảo minh bạch, chống gian lận thương mại, đồng thời tạo điều kiện cho doanh nghiệp tận dụng nguồn nguyên liệu quốc tế với thuế suất ưu đãi.</p>
+
+      <div class="highlight-box">
+        <strong>💡 Điểm mấu chốt:</strong> Nguyên liệu nhập H21 được <strong>miễn thuế nhập khẩu</strong>, nhưng bắt buộc phải xuất khẩu thành phẩm. Nếu bán vào nội địa phải chuyển đổi sang A11 và nộp đủ thuế.
+      </div>
+
+      <h2 id="can-cu">Căn Cứ Pháp Lý</h2>
+      <ul>
+        <li>Luật Hải quan 2014</li>
+        <li>Luật Quản lý ngoại thương 2017</li>
+        <li>Thông tư 38/2015/TT-BTC, sửa đổi bổ sung bởi Thông tư 39/2018/TT-BTC</li>
+        <li>Nghị định 69/2018/NĐ-CP quy định chi tiết Luật Quản lý ngoại thương</li>
+        <li>Nghị định 134/2016/NĐ-CP (sửa đổi bởi Nghị định 18/2021/NĐ-CP) về thuế xuất khẩu, nhập khẩu</li>
+      </ul>
+
+      <h2 id="doi-tuong">Đối Tượng Áp Dụng</h2>
+      <ul>
+        <li>Doanh nghiệp tại Việt Nam nhận gia công cho thương nhân nước ngoài</li>
+        <li>Doanh nghiệp FDI có hợp đồng gia công xuất khẩu</li>
+        <li>Các công ty sản xuất trong lĩnh vực: may mặc, giày da, điện tử, linh kiện, hàng tiêu dùng, công nghiệp chế biến…</li>
+      </ul>
+
+      <h2 id="ho-so">Hồ Sơ Hải Quan Loại Hình H21</h2>
+      <p>Khi làm thủ tục H21, doanh nghiệp cần chuẩn bị:</p>
+      <ul>
+        <li>✅ Tờ khai hải quan điện tử (loại hình H21)</li>
+        <li>✅ Hợp đồng gia công ký giữa doanh nghiệp Việt Nam và thương nhân nước ngoài</li>
+        <li>✅ Định mức gia công, danh mục nguyên liệu nhập khẩu</li>
+        <li>✅ Invoice, Packing List, Vận đơn (Bill of Lading)</li>
+        <li>✅ Giấy phép nhập khẩu chuyên ngành (nếu nguyên liệu thuộc diện quản lý đặc biệt)</li>
+        <li>✅ Chứng từ liên quan khác (Catalog, CO, CQ nếu cần)</li>
+      </ul>
+
+      <h2 id="quy-trinh">Quy Trình Thực Hiện Thủ Tục H21</h2>
+      <ul class="steps-list">
+        <li class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Ký Hợp Đồng Gia Công</h4>
+            <p>Doanh nghiệp Việt Nam và đối tác nước ngoài ký kết hợp đồng, quy định rõ: loại nguyên liệu nhập khẩu, sản phẩm gia công, thời gian, số lượng, trách nhiệm các bên.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Đăng Ký Hợp Đồng Gia Công</h4>
+            <p>Doanh nghiệp nộp hồ sơ đăng ký hợp đồng gia công với cơ quan hải quan kèm theo danh mục nguyên liệu, vật tư nhập khẩu và định mức sản xuất.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Mở Tờ Khai Nhập Khẩu H21</h4>
+            <p>Thực hiện khai báo hải quan trên hệ thống VNACCS/VCIS. Hệ thống sẽ phân luồng (xanh, vàng, đỏ) để kiểm tra hồ sơ hoặc hàng hóa.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>Làm Thủ Tục Thông Quan</h4>
+            <p>Nộp thuế (nếu có). Đa phần nguyên liệu nhập khẩu theo loại hình gia công được miễn thuế nhập khẩu. Sau khi thông quan, nguyên liệu được đưa về kho để sản xuất.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <h4>Xuất Khẩu Sản Phẩm Gia Công</h4>
+            <p>Khi hoàn thành, doanh nghiệp làm thủ tục xuất khẩu thành phẩm sang thương nhân nước ngoài theo loại hình <strong>E52 – Xuất sản phẩm gia công</strong>.</p>
+          </div>
+        </li>
+      </ul>
+
+      <h2 id="thue">Chính Sách Thuế Đối Với H21</h2>
+
+      <div class="highlight-box success">
+        <strong>✅ Miễn thuế nhập khẩu:</strong> Nguyên liệu, vật tư, linh kiện nhập khẩu để gia công cho thương nhân nước ngoài được miễn thuế nhập khẩu theo quy định.
+      </div>
+      <div class="highlight-box success">
+        <strong>✅ Không chịu thuế GTGT:</strong> Hàng nhập khẩu để gia công và tái xuất thường không phải nộp thuế GTGT.
+      </div>
+      <div class="highlight-box warning">
+        <strong>⚠️ Lưu ý:</strong> Trường hợp doanh nghiệp không xuất khẩu sản phẩm đúng thời hạn hoặc bán vào nội địa, phải thực hiện <strong>chuyển đổi loại hình</strong> và nộp đủ thuế theo quy định.
+      </div>
+
+      <h2 id="faq">FAQ – Câu Hỏi Thường Gặp</h2>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Doanh nghiệp nhập khẩu nguyên liệu theo H21 có phải nộp thuế nhập khẩu không? <span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Không. Nguyên liệu nhập khẩu để gia công cho thương nhân nước ngoài được miễn thuế nhập khẩu theo quy định pháp luật hiện hành.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Khi làm thủ tục H21, có bắt buộc phải đăng ký hợp đồng gia công với hải quan không? <span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Có. Đây là điều kiện bắt buộc để được miễn thuế và được phép nhập khẩu nguyên liệu theo loại hình này.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Nếu doanh nghiệp không xuất khẩu sản phẩm gia công mà bán trong nước thì sao? <span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Doanh nghiệp phải thực hiện chuyển đổi loại hình sang A11 – Nhập kinh doanh tiêu dùng và nộp đủ các loại thuế nhập khẩu, thuế GTGT theo quy định.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Thời gian hoàn thành thủ tục H21 mất bao lâu? <span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Trung bình từ 1–3 ngày làm việc, nếu hồ sơ hợp lệ và không vướng mắc về kiểm tra chuyên ngành.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Có thể nhập khẩu hàng hóa đã qua sử dụng theo loại hình H21 không? <span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Không. Nguyên liệu nhập gia công phải là hàng mới, đúng theo hợp đồng gia công và quy định pháp luật hiện hành.</div>
+      </div>
+
+      <div class="cta-box">
+        <h3>📞 Cần Hỗ Trợ Làm Thủ Tục H21?</h3>
+        <p>AV Logistics hỗ trợ đăng ký hợp đồng gia công, khai báo hải quan nhanh chóng và quản lý định mức nguyên liệu chuyên nghiệp.</p>
+        <a href="lienhebaogia.html">Liên Hệ Báo Giá Ngay →</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="sidebar-card">
+      <div class="sidebar-card-head">📋 Mục Lục</div>
+      <div class="sidebar-card-body">
+        <ul class="toc-list">
+          <li><a href="#dinh-nghia">H21 Là Gì?</a></li>
+          <li><a href="#can-cu">Căn Cứ Pháp Lý</a></li>
+          <li><a href="#doi-tuong">Đối Tượng Áp Dụng</a></li>
+          <li><a href="#ho-so">Hồ Sơ Cần Chuẩn Bị</a></li>
+          <li><a href="#quy-trinh">Quy Trình Thực Hiện</a></li>
+          <li><a href="#thue">Chính Sách Thuế</a></li>
+          <li><a href="#faq">Câu Hỏi Thường Gặp</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-card-head">🔗 Bài Viết Liên Quan</div>
+      <div class="sidebar-card-body">
+        <ul class="related-list">
+          <li><a href="#"><span class="related-badge">E52</span> Xuất Sản Phẩm Gia Công</a></li>
+          <li><a href="#"><span class="related-badge" style="background:#16a34a">H11</span> Nhập Kinh Doanh Sản Xuất</a></li>
+          <li><a href="#"><span class="related-badge" style="background:#7c3aed">A11</span> Nhập Kinh Doanh Tiêu Dùng</a></li>
+          <li><a href="#"><span class="related-badge" style="background:#0284c7">B13</span> Xuất Kinh Doanh</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-card-head">📞 Liên Hệ Tư Vấn</div>
+      <div class="sidebar-card-body contact-info-block">
+        <p><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><a href="tel:+84941555569">0941 555 569</a></p>
+        <p><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><a href="tel:+84386750181">0386 750 181</a></p>
+        <p><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><a href="mailto:anhvanav.acount@gmail.com">anhvanav.acount@gmail.com</a></p>
+        <a href="lienhebaogia.html" class="btn-contact-full">Gửi Yêu Cầu Báo Giá</a>
+      </div>
+    </div>
+
+  </aside>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Công Ty AV Logistics</h4>
+      <p>Công Ty TNHH Thương Mại Và Giao Nhận AV</p>
+      <p>MST: 0202116800</p>
+      <p>Địa chỉ: 1/115 Phương Lưu, Phường Ngô Quyền, TP. Hải Phòng</p>
+    </div>
+    <div class="footer-col">
+      <h4>Thủ Tục Hải Quan</h4>
+      <a href="h21.html">H21 – Nhập Gia Công</a>
+      <a href="#">H11 – Nhập KD Sản Xuất</a>
+      <a href="#">E52 – Xuất Gia Công</a>
+      <a href="#">A11 – Nhập Tiêu Dùng</a>
+    </div>
+    <div class="footer-col">
+      <h4>Liên Kết</h4>
+      <a href="index.html">Trang Chủ</a>
+      <a href="gioithieu.html">Giới Thiệu</a>
+      <a href="tintuc.html">Tin Tức</a>
+      <a href="lienhebaogia.html">Liên Hệ</a>
+    </div>
+    <div class="footer-col">
+      <h4>Liên Hệ</h4>
+      <p>Hotline: 0941 555 569</p>
+      <p>SĐT: 0386 750 181</p>
+      <p>Email: anhvanav.acount@gmail.com</p>
+      <p>Hải Phòng, Việt Nam</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Công Ty TNHH Thương Mại Và Giao Nhận AV
+  </div>
+</footer>
+
+</body>
+</html>

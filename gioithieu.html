@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giới Thiệu - AV Logistics</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1e3a5f;
+    --primary-dark: #0f2744;
+    --accent: #e63946;
+    --accent-hover: #c92a37;
+    --gray: #6b7280;
+    --light: #f9fafb;
+    --white: #ffffff;
+    --border: #e5e7eb;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background: var(--white);
+    color: var(--primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* TOP BAR */
+  .top-bar {
+    background: var(--primary-dark);
+    color: var(--white);
+    padding: 0.5rem 2rem;
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .top-bar-info {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .top-bar-info a {
+    color: var(--white);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .top-bar-info a:hover {
+    color: var(--accent);
+  }
+
+  .top-bar-social {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .top-bar-social a {
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .top-bar-social a:hover {
+    color: var(--accent);
+  }
+
+  /* NAV */
+  nav {
+    background: var(--white);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 45px;
+    height: 45px;
+    background: var(--primary);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-logo-icon svg {
+    width: 28px;
+    height: 28px;
+    fill: var(--white);
+  }
+
+  .nav-logo-text {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--primary);
+  }
+
+  .nav-logo-text span {
+    color: var(--accent);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-item {
+    position: relative;
+  }
+
+  .nav-links > .nav-item > a {
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .nav-links > .nav-item > a:hover {
+    color: var(--accent);
+  }
+
+  .nav-arrow {
+    font-size: 0.7rem;
+    transition: transform 0.2s;
+  }
+
+  .nav-item:hover .nav-arrow {
+    transform: rotate(180deg);
+  }
+
+  /* Dropdown */
+  .dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--white);
+    min-width: 220px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-radius: 4px;
+    padding: 0.5rem 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.2s;
+    z-index: 1000;
+  }
+
+  .nav-item:hover .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .dropdown a {
+    display: block;
+    padding: 0.6rem 1.2rem;
+    text-decoration: none;
+    color: var(--primary);
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+  }
+
+  .dropdown a:hover {
+    background: var(--light);
+    color: var(--accent);
+    border-left-color: var(--accent);
+  }
+
+  .nav-cta {
+    background: var(--accent);
+    color: var(--white);
+    padding: 0.7rem 1.5rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover {
+    background: var(--accent-hover);
+  }
+
+  /* Mobile Menu Button */
+  .mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 1001;
+  }
+
+  .mobile-menu-btn span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: var(--primary);
+    margin: 5px 0;
+    transition: all 0.3s;
+  }
+
+  /* Mobile Navigation */
+  .nav-links.mobile-active {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 280px;
+    height: 100vh;
+    background: var(--white);
+    padding: 7rem 2rem 2rem;
+    box-shadow: -4px 0 12px rgba(0,0,0,0.15);
+    gap: 0;
+    z-index: 1000;
+  }
+
+  .nav-links.mobile-active .nav-item {
+    width: 100%;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.mobile-active .nav-item > a {
+    padding: 1rem 0;
+    width: 100%;
+  }
+
+  .nav-links.mobile-active .dropdown {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    padding-left: 1.5rem;
+    display: none;
+    background: var(--light);
+  }
+
+  .nav-links.mobile-active .nav-item.dropdown-active .dropdown {
+    display: block;
+  }
+
+  .nav-links.mobile-active .nav-cta {
+    margin-top: 1rem;
+    text-align: center;
+  }
+
+  /* Overlay */
+  .mobile-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+  }
+
+  .mobile-overlay.active {
+    display: block;
+  }
+
+  /* PAGE HEADER */
+  .page-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: var(--white);
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+
+  .page-header h1 {
+    font-family: 'Roboto', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .page-header p {
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-header h2 {
+    font-family: 'Roboto', sans-serif;
+    font-size: 2.2rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+  }
+
+  .section-header h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0.5rem auto 0;
+  }
+
+  .section-header p {
+    color: var(--gray);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* SERVICES GRID */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .service-card {
+    background: var(--white);
+    padding: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: all 0.3s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    border-color: var(--accent);
+  }
+
+  .service-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--primary);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-icon svg {
+    width: 32px;
+    height: 32px;
+    fill: var(--white);
+  }
+
+  .service-card h3 {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+    color: var(--primary);
+  }
+
+  .service-card p {
+    color: var(--gray);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .service-card.clickable {
+    cursor: pointer;
+  }
+  .service-card.clickable::after {
+    content: 'Xem chi tiết →';
+    display: block;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .service-card.clickable:hover {
+    border-color: var(--accent);
+    box-shadow: 0 8px 24px rgba(230,57,70,0.15);
+  }
+
+  /* MODAL OVERLAY */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,39,68,0.6);
+    z-index: 500;
+    backdrop-filter: blur(2px);
+    padding: 1.5rem;
+    overflow-y: auto;
+  }
+  .modal-overlay.active { display: flex; align-items: flex-start; justify-content: center; }
+
+  .modal-box {
+    background: var(--white);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 860px;
+    overflow: hidden;
+    animation: modalIn 0.25s ease;
+    margin: auto;
+  }
+  @keyframes modalIn {
+    from { transform: translateY(30px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+
+  .modal-head {
+    background: linear-gradient(135deg, var(--primary-dark), #2a5298);
+    color: var(--white);
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .modal-head h2 { font-family: 'Roboto', sans-serif; font-size: 1.4rem; margin-bottom: 0.25rem; }
+  .modal-head p  { font-size: 0.88rem; opacity: 0.8; }
+  .modal-close {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: var(--white);
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+    margin-left: 1rem;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.3); }
+
+  .modal-body { padding: 1.5rem 2rem 2rem; }
+
+  .modal-articles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  @media (max-width: 600px) {
+    .modal-articles { grid-template-columns: 1fr; }
+    .modal-body { padding: 1rem; }
+    .modal-head { padding: 1.2rem; }
+  }
+
+  .modal-article-card {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s;
+    align-items: flex-start;
+  }
+  .modal-article-card:hover { border-color: var(--accent); box-shadow: 0 4px 12px rgba(230,57,70,0.1); background: #fff8f8; }
+  .modal-article-card.disabled { pointer-events: none; opacity: 0.55; }
+
+  .modal-badge {
+    flex-shrink: 0;
+    width: 46px; height: 46px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem; font-weight: 900;
+    letter-spacing: 0.02em;
+    color: var(--white);
+  }
+  .modal-article-info { flex: 1; min-width: 0; }
+  .modal-article-info h4 { font-size: 0.9rem; font-weight: 700; color: var(--primary); margin-bottom: 0.3rem; line-height: 1.3; }
+  .modal-article-info p  { font-size: 0.78rem; color: var(--gray); line-height: 1.4; }
+  .modal-status-live   { font-size: 0.72rem; font-weight: 700; margin-top: 0.35rem; color: var(--accent); }
+  .modal-status-coming { font-size: 0.72rem; font-weight: 700; margin-top: 0.35rem; color: var(--gray); }
+
+  .modal-group-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin: 1.2rem 0 0.6rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* RECRUITMENT */
+  .recruitment-section {
+    background: var(--light);
+  }
+
+  .job-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .job-card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: all 0.3s;
+  }
+
+  .job-card:hover {
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  }
+
+  .job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .job-title {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .job-tag {
+    background: var(--accent);
+    color: var(--white);
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .job-details {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+    color: var(--gray);
+  }
+
+  .job-details span {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .job-description {
+    color: var(--gray);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .btn-apply {
+    display: inline-block;
+    background: var(--primary);
+    color: var(--white);
+    padding: 0.7rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+
+  .btn-apply:hover {
+    background: var(--primary-dark);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--primary-dark);
+    color: var(--white);
+    padding: 3rem 2rem;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+  }
+
+  .footer-col h4 {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    color: var(--accent);
+  }
+
+  .footer-col p,
+  .footer-col a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-col a:hover {
+    color: var(--accent);
+  }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 2rem auto 0;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .top-bar {
+      flex-direction: column;
+      gap: 0.5rem;
+      text-align: center;
+    }
+    .mobile-menu-btn { display: block; }
+    .nav-links {
+      display: none;
+    }
+    .services-grid, .recruitment-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>
+<script>
+  function toggleMobileMenu() {
+    const navLinks = document.querySelector('.nav-links');
+    const overlay = document.querySelector('.mobile-overlay');
+    navLinks.classList.toggle('mobile-active');
+    overlay.classList.toggle('active');
+    document.body.style.overflow = navLinks.classList.contains('mobile-active') ? 'hidden' : '';
+  }
+
+  function toggleDropdown(element) {
+    if (window.innerWidth <= 768) {
+      element.classList.toggle('dropdown-active');
+    }
+  }
+</script>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="top-bar-info">
+    <a href="tel:+84941555569">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      0941 555 569
+    </a>
+    <a href="mailto:anhvanav.acount@gmail.com">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      anhvanav.acount@gmail.com
+    </a>
+  </div>
+  <div class="top-bar-social">
+    <a href="#">Facebook</a>
+    <a href="#">LinkedIn</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="nav-logo-text">AV <span>Logistics</span></div>
+    </a>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-links">
+      <li class="nav-item"><a href="index.html">Trang Chủ</a></li>
+      <li class="nav-item"><a href="about.html">Về Chúng Tôi</a></li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="gioithieu.html">Giới Thiệu <span class="nav-arrow">▼</span></a>
+        <div class="dropdown">
+          <a href="gioithieu.html#services">Dịch Vụ</a>
+          <a href="gioithieu.html#tuyendung">Tuyển Dụng</a>
+        </div>
+      </li>
+      <li class="nav-item" onclick="toggleDropdown(this)">
+        <a href="#">Góc Tư Vấn <span class="nav-arrow">▼</span></a>
+        <div class="dropdown">
+          <a href="#">Văn Bản Pháp Quy</a>
+          <a href="#">Kiểm Tra Chuyên Ngành</a>
+          <a href="#">Thủ Tục Hải Quan</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="tintuc.html">Tin Tức</a></li>
+      <li class="nav-item"><a href="lienhebaogia.html" class="nav-cta">Liên Hệ Báo Giá</a></li>
+    </ul>
+  </div>
+  <div class="mobile-overlay" onclick="toggleMobileMenu()"></div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <h1>Giới Thiệu</h1>
+  <p>Công Ty TNHH Thương Mại Và Giao Nhận AV - Đối tác logistics uy tín tại Hải Phòng</p>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header">
+    <h2>Dịch Vụ Của Chúng Tôi</h2>
+    <p>Cung cấp giải pháp logistics trọn gói từ thông quan đến vận chuyển quốc tế</p>
+  </div>
+  
+  <div class="services-grid">
+    <div class="service-card clickable" onclick="openHaiQuanModal()">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+      </div>
+      <h3>Thủ Tục Hải Quan</h3>
+      <p>Khai báo và làm thủ tục hải quan xuất nhập khẩu nhanh chóng, chính xác. Đội ngũ chuyên viên am hiểu luật hải quan hiện hành.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+      </div>
+      <h3>Vận Tải Đường Bộ</h3>
+      <p>Vận chuyển hàng hóa nội địa bằng xe container, xe tải các loại. Kết nối cảng biển Hải Phòng với các KCN toàn quốc.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2c-5.53 0-10 4.47-10 10s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59V15.5h-3.5V13h7c0 1.65-1.35 3-3.5 3zm-9.5 0c-2.15 0-3.5-1.35-3.5-3h7v2.5H7.5zm-3.5-5v-2h7v2H4zm16-2h-3.5V7H10v3.5H6.5v-5c0-.83.67-1.5 1.5-1.5h10.5c.83 0 1.5.67 1.5 1.5v5z"/></svg>
+      </div>
+      <h3>Vận Tải Đường Biển</h3>
+      <p>Booking tàu, gom hàng lẻ (LCL) và nguyên container (FCL) đi các tuyến quốc tế. Đối tác với các hãng tàu lớn.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+      </div>
+      <h3>Đăng Ký KTCL</h3>
+      <p>Đăng ký kiểm tra chất lượng hàng hóa nhập khẩu theo quy định. Tư vấn và xử lý hồ sơ kiểm định, hun trùng, kiểm dịch.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RECRUITMENT -->
+<section id="tuyendung" class="recruitment-section">
+  <div class="section-header">
+    <h2>Tuyển Dụng</h2>
+    <p>Tham gia đội ngũ AV Logistics và phát triển sự nghiệp cùng chúng tôi</p>
+  </div>
+  
+  <div class="job-list">
+    <div class="job-card">
+      <div class="job-header">
+        <div class="job-title">Chuyên Viên Hải Quan</div>
+        <span class="job-tag">Full-time</span>
+      </div>
+      <div class="job-details">
+        <span>📍 Hải Phòng</span>
+        <span>💰 Lương thỏa thuận</span>
+        <span>🎓 Cao đẳng trở lên</span>
+      </div>
+      <div class="job-description">
+        <p>Công việc: Thực hiện khai báo hải quan, làm thủ tục thông quan xuất nhập khẩu. Làm việc với khách hàng và cơ quan hải quan.</p>
+        <p>Yêu cầu: Có kinh nghiệm về thủ tục hải quan, am hiểu luật hải quan hiện hành.</p>
+      </div>
+      <a href="lienhebaogia.html" class="btn-apply">Ứng Tuyển Ngay</a>
+    </div>
+
+    <div class="job-card">
+      <div class="job-header">
+        <div class="job-title">Nhân Viên Kinh Doanh Logistics</div>
+        <span class="job-tag">Full-time</span>
+      </div>
+      <div class="job-details">
+        <span>📍 Hải Phòng</span>
+        <span>💰 Lương + Hoa hồng</span>
+        <span>🎓 Đại học</span>
+      </div>
+      <div class="job-description">
+        <p>Công việc: Tìm kiếm và phát triển khách hàng mới, tư vấn giải pháp logistics, báo giá dịch vụ.</p>
+        <p>Yêu cầu: Giao tiếp tốt, có kỹ năng bán hàng, am hiểu về logistics là lợi thế.</p>
+      </div>
+      <a href="lienhebaogia.html" class="btn-apply">Ứng Tuyển Ngay</a>
+    </div>
+
+    <div class="job-card">
+      <div class="job-header">
+        <div class="job-title">Lái Xe Container</div>
+        <span class="job-tag">Full-time</span>
+      </div>
+      <div class="job-details">
+        <span>📍 Hải Phòng</span>
+        <span>💰 Lương theo chuyến</span>
+        <span>🎓 Bằng lái C, E, FC</span>
+      </div>
+      <div class="job-description">
+        <p>Công việc: Lái xe container, xe tải vận chuyển hàng hóa nội địa và từ cảng đến kho khách hàng.</p>
+        <p>Yêu cầu: Có bằng lái phù hợp, kinh nghiệm lái xe container, sức khỏe tốt.</p>
+      </div>
+      <a href="lienhebaogia.html" class="btn-apply">Ứng Tuyển Ngay</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Công Ty AV Logistics</h4>
+      <p>Công Ty TNHH Thương Mại Và Giao Nhận AV</p>
+      <p>MST: 0202116800</p>
+      <p>Địa chỉ: 1/115 Phương Lưu, Phường Ngô Quyền, TP. Hải Phòng</p>
+    </div>
+    <div class="footer-col">
+      <h4>Dịch Vụ</h4>
+      <a href="#services">Thủ Tục Hải Quan</a>
+      <a href="#services">Vận Tải Đường Bộ</a>
+      <a href="#services">Vận Tải Đường Biển</a>
+      <a href="#services">Đăng Ký KTCL</a>
+    </div>
+    <div class="footer-col">
+      <h4>Liên Kết</h4>
+      <a href="index.html">Trang Chủ</a>
+      <a href="tintuc.html">Tin Tức</a>
+      <a href="lienhebaogia.html">Liên Hệ</a>
+    </div>
+    <div class="footer-col">
+      <h4>Liên Hệ</h4>
+      <p>Hotline: 0941 555 569</p>
+      <p>Email: anhvanav.acount@gmail.com</p>
+      <p>Hải Phòng, Việt Nam</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Công Ty TNHH Thương Mại Và Giao Nhận AV
+  </div>
+</footer>
+<!-- MODAL THỦ TỤC HẢI QUAN -->
+<div class="modal-overlay" id="haiQuanModal" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <h2>🛃 Thủ Tục Hải Quan</h2>
+        <p>Hướng dẫn chi tiết các loại hình hải quan – Hồ sơ, quy trình và lưu ý</p>
+      </div>
+      <button class="modal-close" onclick="closeHaiQuanModal()">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <div class="modal-group-label">📥 Loại Hình Nhập Khẩu</div>
+      <div class="modal-articles">
+
+        <a href="h21.html" class="modal-article-card">
+          <div class="modal-badge" style="background:linear-gradient(135deg,#1e3a5f,#2a5298)">H21</div>
+          <div class="modal-article-info">
+            <h4>H21 – Nhập Gia Công</h4>
+            <p>Nhập nguyên liệu gia công cho thương nhân nước ngoài. Miễn thuế nhập khẩu.</p>
+            <div class="modal-status-live">● Đọc ngay →</div>
+          </div>
+        </a>
+
+        <div class="modal-article-card disabled">
+          <div class="modal-badge" style="background:linear-gradient(135deg,#1a6b3a,#2d9c58)">H11</div>
+          <div class="modal-article-info">
+            <h4>H11 – Nhập KD Sản Xuất</h4>
+            <p>Nhập nguyên liệu phục vụ sản xuất hàng hóa tiêu thụ nội địa hoặc xuất khẩu.</p>
+            <div class="modal-status-coming">○ Sắp ra mắt</div>
+          </div>
+        </div>
+
+        <div class="modal-article-card disabled">
+          <div class="modal-badge" style="background:linear-gradient(135deg,#7c3aed,#a855f7)">A11</div>
+          <div class="modal-article-info">
+            <h4>A11 – Nhập KD Tiêu Dùng</h4>
+            <p>Nhập hàng hóa thông thường tiêu thụ nội địa. Nộp đủ thuế nhập khẩu và GTGT.</p>
+            <div class="modal-status-coming">○ Sắp ra mắt</div>
+          </div>
+        </div>
+
+        <div class="modal-article-card disabled">
+          <div class="modal-badge" style="background:linear-gradient(135deg,#0369a1,#0284c7)">G21</div>
+          <div class="modal-article-info">
+            <h4>G21 – Nhập DNCX</h4>
+            <p>Nhập khẩu nguyên liệu vào doanh nghiệp chế xuất từ nước ngoài.</p>
+            <div class="modal-status-coming">○ Sắp ra mắt</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-group-label">📤 Loại Hình Xuất Khẩu</div>
+      <div class="modal-articles">
+
+        <div class="modal-article-card disabled">
+          <div class="modal-badge" style="background:linear-gradient(135deg,#b45309,#d97706)">E52</div>
+          <div class="modal-article-info">
+            <h4>E52 – Xuất SP Gia Công</h4>
+            <p>Xuất thành phẩm sau gia công từ nguyên liệu nhập H21. Đối chiếu định mức.</p>
+            <div class="modal-status-coming">○ Sắp ra mắt</div>
+          </div>
+        </div>
+
+        <div class="modal-article-card disabled">
+          <div class="modal-badge" style="background:linear-gradient(135deg,#0f766e,#0d9488)">B13</div>
+          <div class="modal-article-info">
+            <h4>B13 – Xuất Kinh Doanh</h4>
+            <p>Xuất khẩu hàng hóa thông thường ra nước ngoài. Chính sách thuế và C/O.</p>
+            <div class="modal-status-coming">○ Sắp ra mắt</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  function openHaiQuanModal() {
+    document.getElementById('haiQuanModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeHaiQuanModal() {
+    document.getElementById('haiQuanModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('haiQuanModal')) closeHaiQuanModal();
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeHaiQuanModal();
+  });
+</script>
+
+</body>
+</html>
